@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0C1030">
+<!-- Nada de contador de visitas nem de programa de terceiros: só pergunta ao GitHub qual é a versão mais nova. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>My Baby</title>
+<meta name="description" content="Sono, mamadas e saúde do bebê, em família. Aplicativo gratuito para Android.">
+<style>
+  :root { --noite: #0C1030; --azul: #232C66; --lua: #F5BC78; --papel: #F6F2FB; --suave: #C6CAE8; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; background: linear-gradient(var(--noite), var(--azul)) fixed; color: var(--papel);
+    font: 18px/1.5 system-ui, -apple-system, Roboto, sans-serif; display: flex; justify-content: center; padding: 40px 20px 48px;
+  }
+  a { color: var(--lua); }
+  a:focus-visible { outline: 3px solid var(--papel); outline-offset: 3px; border-radius: 4px; }
+  h1 { font-size: 30px; line-height: 1.15; }
+  h2 { font-size: 20px; line-height: 1.3; }
+  main { width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+  svg.marca { width: 104px; height: 104px; transform-origin: 50% 50%; animation: ninar 4.2s ease-in-out infinite alternate; }
+  @keyframes ninar { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+  p { color: var(--suave); }
+  a.botao {
+    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 12px 20px; border-radius: 29px;
+    background: var(--lua); color: #2A1A05; font-weight: 600; line-height: 1.25; text-decoration: none;
+  }
+  section { width: 100%; border-radius: 24px; background: rgba(12, 16, 48, .5); padding: 20px; display: grid; gap: 10px; text-align: left; }
+  ul { padding-left: 22px; color: var(--suave); display: grid; gap: 6px; }
+  small { color: var(--suave); font-size: 15px; }
+  @media (prefers-reduced-motion: reduce) { svg.marca { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <svg class="marca" viewBox="-50 -50 100 100" aria-hidden="true"><path fill="#F5BC78" stroke="#F5BC78" stroke-width="3.2" stroke-linejoin="round" d="M36.71 -5.26A38.4 38.4 0 1 1 -16.06 -33.32A31.1 31.1 0 1 0 36.71 -5.26Z"/><circle cx="0.4" cy="-1.2" r="15.5" fill="#F6F2FB"/><g fill="none" stroke="#232C66" stroke-width="2" stroke-linecap="round" transform="rotate(-16 0.4 -1.2)"><path d="M-7.2 -0.2q2.4 2.6 4.8 0M3.2 -0.2q2.4 2.6 4.8 0"/></g><path d="M1.9 -16.1c-.6-4.6 3.2-7.6 6-5.6 2.1 1.6.6 4.6-1.6 3.7" fill="none" stroke="#F6F2FB" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <h1>My Baby</h1>
+  <p>Sono, mamadas e saúde do bebê, em família.</p>
+  <a class="botao" id="baixar" href="https://github.com/jhon17parizotto-byte/mybaby-versoes/releases/latest">Baixar para Android</a>
+  <section>
+    <h2>O que o app faz</h2>
+    <ul>
+      <li>Anota mamadas, sono, fraldas, medidas, remédios e vacinas.</li>
+      <li>Mostra a mãe, pai, avós e babá os mesmos registros, se vocês quiserem.</li>
+      <li>Traz as referências de saúde do Brasil e de Portugal.</li>
+      <li>Funciona sem internet e sem conta.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Conta Google, só se você quiser</h2>
+    <p>Ela serve para reencontrar a sua família quando você troca de celular. O app usa o seu e-mail, o seu nome e a sua foto de perfil para reconhecer você, e mais nada da conta.</p>
+  </section>
+  <small>O My Baby não faz diagnóstico e não substitui o pediatra.</small>
+  <a href="privacidade/">Política de privacidade</a>
+</main>
+<script>
+  // Leva direto ao arquivo da versão mais nova; sem resposta, o botão abre a lista de versões.
+  fetch('https://api.github.com/repos/jhon17parizotto-byte/mybaby-versoes/releases/latest').then(function (r) { return r.json(); }).then(function (v) {
+    var apk = (v.assets || []).filter(function (a) { return /^mybaby-[\d.]+\.apk$/.test(a.name); })[0];
+    if (apk && apk.browser_download_url.indexOf('https://github.com/jhon17parizotto-byte/mybaby-versoes/releases/download/') === 0) document.getElementById('baixar').href = apk.browser_download_url;
+  }).catch(function () {});
+</script>
+</body>
+</html>
