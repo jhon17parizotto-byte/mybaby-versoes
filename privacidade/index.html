@@ -35,7 +35,8 @@
   <h2>O que não vai para o servidor do My Baby</h2>
   <ul>
     <li>Tudo o que você anota, enquanto não ligar os cuidadores.</li>
-    <li>As fotos e os registros da saúde da mãe, sempre.</li>
+    <li>Os registros da saúde da mãe e as fotos deles, sempre.</li>
+    <li>As outras fotos, enquanto quem é responsável pela família não ligar o envio delas.</li>
     <li>Os lembretes, o tema e os outros ajustes.</li>
   </ul>
 
@@ -46,10 +47,17 @@
     <li>os registros do dia a dia, que incluem dados de saúde, como sono, mamadas, medidas, sintomas, remédios e vacinas;</li>
     <li>da gravidez: a data prevista, os ultrassons (sem as fotos), os movimentos, as contrações, a lista de preparativos e o plano de parto;</li>
     <li>o nome que cada cuidador escolheu e a última vez que o celular dele se conectou;</li>
+    <li>se o responsável ligar <b>Fotos na família</b> (começa desligado): a foto do bebê e as fotos dos registros que a família vê, reduzidas;</li>
+    <li>a versão do app que cada celular usa;</li>
     <li>de quem ligar o aviso de outro cuidador, o endereço do celular no serviço de mensagens do Google.</li>
   </ul>
   <p>O <b>aviso de outro cuidador</b> é opcional e começa desligado. Ele chega com o app fechado, passa pelo serviço de mensagens do Google (Firebase) e diz sempre a mesma coisa: que há novidade. Não leva nome, registro nem a identificação da família. Ao desligar o aviso, sair da família ou ser tirado dela, o endereço é apagado do servidor.</p>
-  <p>Só vê esses dados quem entrou na família com um convite. A ligação com o servidor é cifrada. Não há cifra de ponta a ponta: quem administra o servidor do My Baby consegue, tecnicamente, ler os registros, e só faz isso se for preciso para consertar o serviço.</p>
+  <p>Só vê esses dados quem entrou na família com um convite. A ligação com o servidor é cifrada. <b>Sem a proteção com chave</b>, quem administra o servidor do My Baby consegue, tecnicamente, ler os registros e ver as fotos, e só faz isso se for preciso para consertar o serviço.</p>
+
+  <h2 id="protecao">A proteção com chave</h2>
+  <p>É opcional e começa desligada. Quem é responsável liga em <b>Mais &gt; Cuidadores</b>, e não há como desligar depois. Com ela, o conteúdo dos registros, o cadastro, a ficha e as fotos saem de cada celular já cifrados (AES-GCM), com uma chave criada no seu celular que <b>nunca é enviada ao servidor</b>. Assim, quem administra o servidor não consegue ler. A chave passa de um celular a outro pelo link ou pelo código QR do convite, ou pelo <b>código de recuperação</b> que você guarda.</p>
+  <p><b>Sem o código de recuperação e sem nenhum celular da família, o que está no servidor não se recupera</b>: nem por quem entra com a conta Google, nem por nós.</p>
+  <p>Mesmo com a proteção, o servidor continua vendo o que precisa para funcionar: o nome que cada cuidador escolheu, a conta Google de quem ligou a sua, quantos registros e fotos existem, o tamanho deles, os identificadores (nos primeiros registros do nascimento, o identificador diz o tipo) e quando mudaram. A proteção não vale para a cópia de segurança do Android nem para os arquivos de backup que você cria.</p>
 
   <h2 id="copia-android">A cópia de segurança do Android</h2>
   <p>Se o backup do Google estiver ligado no seu celular, o Android guarda uma cópia dos registros do app na <b>sua própria conta Google</b>, para devolver tudo em um celular novo. Essa cópia leva o que está anotado, <b>inclusive os registros da saúde da mãe</b>. Não leva as fotos, as cópias internas do app nem a chave da família. Nós não temos acesso a ela.</p>
@@ -63,10 +71,12 @@
   <h2>Por quanto tempo</h2>
   <ul>
     <li><b>Ao sair da família</b>, o seu acesso, o seu e-mail, o seu nome e a sua foto são apagados do servidor na hora.</li>
-    <li><b>Quando a última pessoa sai</b>, todos os registros da família são apagados do servidor.</li>
+    <li><b>Quando a última pessoa sai</b>, todos os registros e fotos da família são apagados do servidor.</li>
+    <li><b>Uma foto</b> sai do servidor quando é tirada do registro ou o registro é excluído, e todas saem quando o envio de fotos é desligado.</li>
     <li><b>Se outra pessoa tirar você da família</b>, você deixa de ver os registros na hora. Para apagar também a conta Google que tinha ligado, entre com ela no app e toque em sair, ou peça pelo contato no fim da página.</li>
     <li>O que está no celular continua nele até você apagar ou desinstalar o app.</li>
   </ul>
+  <p>Para apagar a conta e os dados sem abrir o app, veja <a href="../excluir-conta/">como pedir a exclusão</a>.</p>
 
   <h2>Serviços que o app usa</h2>
   <ul>
@@ -82,7 +92,7 @@
 
   <h2>Mudanças e contato</h2>
   <p>Se esta política mudar, a nova versão aparece aqui, com a data. Para tirar uma dúvida ou pedir que algo seja apagado, escreva para o e-mail de contato do My Baby: ele aparece na tela de entrada do Google, ao tocar no nome do app.</p>
-  <small>Vale desde 29 de dezembro de 2026.</small>
+  <small>Vale desde 30 de dezembro de 2026.</small>
 </main>
 </body>
 </html>

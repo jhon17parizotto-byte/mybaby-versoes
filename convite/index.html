@@ -33,6 +33,7 @@
   section { width: 100%; border-radius: 24px; background: rgba(12, 16, 48, .5); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
   h2 { font-size: 19px; }
   .codigo { font-size: 34px; font-weight: 700; letter-spacing: 3px; font-variant-numeric: tabular-nums; user-select: all; }
+  .chave { font-weight: 700; font-variant-numeric: tabular-nums; user-select: all; color: var(--papel); }
   ol { text-align: left; padding-left: 24px; color: var(--suave); display: grid; gap: 6px; }
   .aviso { color: #2A1A05; background: #FFE0AE; border-radius: 18px; padding: 12px 16px; font-size: 16px; }
   small { color: var(--suave); font-size: 15px; }
@@ -63,6 +64,10 @@
       <div class="codigo" id="codigo"></div>
       <button class="botao suave" id="copiar" type="button">Copiar o código</button>
       <small>No app, toque em “Entrar com um convite”.</small>
+      <div id="protegido" hidden>
+        <small>Esta família protege os registros. Digite também o código de recuperação:</small>
+        <p class="chave" id="chave"></p>
+      </div>
     </section>
     <small>O convite vale por 24 horas e para um celular só. Entre apenas se você conhece quem mandou.</small>
   </div>
@@ -75,21 +80,26 @@
 <script>
   (function () {
     var $ = function (id) { return document.getElementById(id); };
-    // O código vem depois do #, a parte do endereço que o navegador não manda para servidor nenhum.
+    // O código, e a chave de uma família protegida, vêm depois do #, a parte do endereço que o navegador não manda para servidor nenhum.
     function mostrar() {
-      var letras = location.hash.slice(1).toUpperCase().replace(/[^0-9A-Z]/g, '');
+      var partes = location.hash.slice(1).toUpperCase().split('.');
+      var letras = partes[0].replace(/[^0-9A-Z]/g, '');
+      var chave = (partes[1] || '').replace(/[^0-9A-Z-]/g, '');
       var bom = /^[0-9A-Z]{8}$/.test(letras);
       $('valido').hidden = !bom;
       $('quebrado').hidden = bom;
       if (!bom) return;
       var codigo = letras.slice(0, 4) + '-' + letras.slice(4);
       $('codigo').textContent = codigo;
+      $('protegido').hidden = !chave;
+      $('chave').textContent = chave;
+      var pedido = 'convite?codigo=' + codigo + (chave ? '&chave=' + chave : '');
       // Sem o app, o Chrome procuraria na Play Store, onde ele não está: volta para cá e explica.
-      var semApp = encodeURIComponent(location.origin + location.pathname + '?sem-app#' + codigo);
+      var semApp = encodeURIComponent(location.origin + location.pathname + '?sem-app#' + codigo + (chave ? '.' + chave : ''));
       $('semApp').hidden = location.search !== '?sem-app';
       $('abrir').href = /Android/i.test(navigator.userAgent) && !/Firefox/i.test(navigator.userAgent)
-        ? 'intent://convite?codigo=' + codigo + '#Intent;scheme=mybaby;package=br.com.mybaby.app;S.browser_fallback_url=' + semApp + ';end'
-        : 'mybaby://convite?codigo=' + codigo;
+        ? 'intent://' + pedido + '#Intent;scheme=mybaby;package=br.com.mybaby.app;S.browser_fallback_url=' + semApp + ';end'
+        : 'mybaby://' + pedido;
       $('copiar').onclick = function () {
         navigator.clipboard.writeText(codigo).then(function () { $('copiar').textContent = 'Copiado'; }, function () { $('copiar').textContent = 'Segure o código para copiar'; });
       };
